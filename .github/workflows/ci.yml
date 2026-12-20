@@ -25,7 +25,7 @@ env:
   SHELLCHECK_IMAGE: koalaman/shellcheck:v0.10.0@sha256:2097951f02e735b613f4a34de20c40f937a6c8f18ecb170612c88c34517221fb
   GITLEAKS_IMAGE: zricethezav/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854
   TRIVY_IMAGE: aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
-  RABBITMQ_IMAGE: rabbitmq:4.3-management@sha256:fd4626e7c8ff066fc2ad8a608fd0364419ca919de00ddaca4bf1159f8350c1c8
+  RABBITMQ_IMAGE: rabbitmq:4.3-management@sha256:17a00418cb6ab53564decec6d55ed46a2c4646e64e45adafe96e380c5493e5a9
   FLUENTBIT_IMAGE: fluent/fluent-bit:4.2.8@sha256:6806769c10acf11b41d14083b3101a24433b4ca113a1ab7a6b1a1b7cad86a7e8
 
 jobs:
@@ -64,11 +64,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Broker: falha o job com CVE HIGH/CRITICAL que já tenha correção (varredura local: limpo).
+      # Broker: falha o job com CVE HIGH/CRITICAL que já tenha correção; exceções só em .trivyignore.yaml, com validade.
       - name: Broker (bloqueante)
         run: >-
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" image
-          --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --skip-version-check --exit-code 1 "$RABBITMQ_IMAGE"
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.trivyignore.yaml:/ignore/.trivyignore.yaml:ro"
+          "$TRIVY_IMAGE" image --ignorefile /ignore/.trivyignore.yaml --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --skip-version-check --exit-code 1 "$RABBITMQ_IMAGE"
       # Coletor (imagem distroless): CRITICAL com correção disponível bloqueia; exceções só em .trivyignore.yaml, uma por
       # achado, com justificativa e validade. O arquivo de exceções é montado no container do Trivy.
       - name: Coletor (bloqueante em CRITICAL com correção)

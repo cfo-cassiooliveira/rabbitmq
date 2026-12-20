@@ -7,3 +7,9 @@ vulnerabilities:
   - id: CVE-2026-111497
     statement: "libbrotli1 sem caminho de execução alcançável no coletor (sem HTTP client); aguardando nova imagem oficial."
     expired_at: 2026-12-31
+  # login e passwd (Ubuntu 24.04) na imagem oficial do RabbitMQ 4.3.9: já corrigidos no Ubuntu (1:4.13+dfsg1-4ubuntu3.4), mas a
+  # imagem ainda não foi reconstruída. O ataque exige um processo privilegiado que repasse texto do atacante ao usermod, como o
+  # AccountsService, que não existe na imagem; o container roda com no-new-privileges. Validade: ver expired_at.
+  - id: CVE-2026-150246
+    statement: "shadow-utils sem AccountsService no broker e com no-new-privileges; aguardando nova imagem oficial."
+    expired_at: 2027-01-20

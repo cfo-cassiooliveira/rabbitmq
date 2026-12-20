@@ -64,11 +64,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Broker: falha o job com CVE HIGH/CRITICAL que já tenha correção (varredura local: limpo).
+      # Broker: falha o job com CVE HIGH/CRITICAL que já tenha correção; exceções só em .trivyignore.yaml, com validade.
       - name: Broker (bloqueante)
         run: >-
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" image
-          --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --skip-version-check --exit-code 1 "$RABBITMQ_IMAGE"
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.trivyignore.yaml:/ignore/.trivyignore.yaml:ro"
+          "$TRIVY_IMAGE" image --ignorefile /ignore/.trivyignore.yaml --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --skip-version-check --exit-code 1 "$RABBITMQ_IMAGE"
       # Coletor (imagem distroless): CRITICAL com correção disponível bloqueia; exceções só em .trivyignore.yaml, uma por
       # achado, com justificativa e validade. O arquivo de exceções é montado no container do Trivy.
       - name: Coletor (bloqueante em CRITICAL com correção)

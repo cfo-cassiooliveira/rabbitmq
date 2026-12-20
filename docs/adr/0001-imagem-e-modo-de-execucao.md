@@ -12,7 +12,7 @@ O host é Windows 11 com Docker Desktop/WSL2 (VM de 20 GB compartilhada com Gray
 
 ## Decisão
 
-1. Imagem oficial **`rabbitmq:4.3-management`**, resolvida para **RabbitMQ 4.3.8 (GA)** e fixada por **tag + digest** (`sha256:fd4626e7c8ff066fc2ad8a608fd0364419ca919de00ddaca4bf1159f8350c1c8`) em `docker-compose.yml` e em `RABBITMQ_IMAGE` do CI; a varredura do Trivy no CI bloqueia CVE HIGH/CRITICAL com correção.
+1. Imagem oficial **`rabbitmq:4.3-management`**, resolvida para **RabbitMQ 4.3.9 (GA; atualizada em 2026-12-20)** e fixada por **tag + digest** (`sha256:17a00418cb6ab53564decec6d55ed46a2c4646e64e45adafe96e380c5493e5a9`) em `docker-compose.yml` e em `RABBITMQ_IMAGE` do CI; a varredura do Trivy no CI bloqueia CVE HIGH/CRITICAL com correção.
 2. **Single-node** em Docker Compose, volume nomeado `rabbitmq-data`, `restart: unless-stopped`, `mem_limit: 1g`, healthcheck com `rabbitmq-diagnostics`.
 3. Plugins: `rabbitmq_management` e `rabbitmq_prometheus`. Shovel/federation não são habilitados (sem necessidade presente; YAGNI).
 4. Portas publicadas só em `127.0.0.1`: 5672 (AMQP), 15672 (management), 15692 (Prometheus), 5671 (AMQPS, só com o complemento `docker-compose.tls.yml`). Estão livres hoje; usar as portas padrão evita configuração extra nos clientes. EPMD/25672 não publicados.

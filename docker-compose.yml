@@ -18,8 +18,8 @@ x-log-shipper: &log-shipper
 
 services:
   rabbitmq:
-    # RabbitMQ 4.3.8 (GA, imagem oficial com management). Fixado por digest (OWASP A03).
-    image: rabbitmq:4.3-management@sha256:fd4626e7c8ff066fc2ad8a608fd0364419ca919de00ddaca4bf1159f8350c1c8
+    # RabbitMQ 4.3.9 (GA, imagem oficial com management). Fixado por digest (OWASP A03).
+    image: rabbitmq:4.3-management@sha256:17a00418cb6ab53564decec6d55ed46a2c4646e64e45adafe96e380c5493e5a9
     # Hostname fixo: o nome do nó (e o diretório de dados) depende dele.
     hostname: rabbitmq
     # Teto de memória: um serviço não derruba os demais na VM do WSL2 (20 GB, ver ~/.wslconfig).

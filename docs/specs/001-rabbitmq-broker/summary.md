@@ -1,7 +1,7 @@
 # Spec 001 — Broker RabbitMQ (resumo)
 
 **Status:** Aceita (2026-11-19); ADRs 0001–0004 Aceitos. Implementada até T11; T12 (repositório e entrega) não concluída. F01/F02/F03 fora do escopo.
-Detalhes: [spec](spec.md) · [plan](plan.md) · [tasks](tasks.md) · ADRs 0001–0004 em `../../adr/`.
+Detalhes: spec, plano e tarefas na [revisão 12fb262](https://github.com/cfo-cassiooliveira/rabbitmq/tree/12fb262/docs/specs/001-rabbitmq-broker) · ADRs 0001–0004 em `../../adr/`.
 
 ## Objetivo
 Criar e configurar o RabbitMQ 4.x local (single-node, Docker) com segurança, observabilidade no Grafana e logs no
